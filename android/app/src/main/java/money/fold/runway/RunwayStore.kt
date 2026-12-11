@@ -13,6 +13,7 @@ data class RunwayState(
     val throughDate: String = "—",
     val syncedAt: String = "Never",
     val error: String? = null,
+    val stale: Boolean = false,
 )
 
 object RunwayStore {
@@ -43,8 +44,13 @@ object RunwayStore {
             throughDate = formatDate(prefs.getString("throughDate", null)),
             syncedAt = formatTimestamp(prefs.getString("syncedAt", null)),
             error = prefs.getString("error", null),
+            stale = isStale(prefs.getString("syncedAt", null)),
         )
     }
+
+    internal fun isStale(value: String?, now: Instant = Instant.now()): Boolean = try {
+        Instant.parse(value).isBefore(now.minusSeconds(48 * 60 * 60))
+    } catch (_: Exception) { true }
 
     private fun formatDate(value: String?): String = try {
         java.time.LocalDate.parse(value).format(DateTimeFormatter.ofPattern("d MMM yyyy"))

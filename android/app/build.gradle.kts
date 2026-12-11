@@ -22,8 +22,8 @@ android {
         applicationId = "money.fold.runway"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         buildConfigField("String", "RUNWAY_API_URL", "\"$runwayApiUrl\"")
         buildConfigField("String", "RUNWAY_API_TOKEN", "\"$runwayApiToken\"")
     }

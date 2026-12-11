@@ -113,7 +113,10 @@ Install `android/app/build/outputs/apk/debug/app-debug.apk`, then add **Runway**
 - Cloudflare refreshes Fold once a day at 00:17 UTC, after the daily reconciliation window.
 - Android reads the cached snapshot every 15 minutes when online.
 - Tap **Refresh now** in the companion app after manually reconciling Fold to request an immediate sync.
-- OAuth access tokens refresh automatically.
+- OAuth access tokens refresh automatically. Fold can still expire or revoke authorization.
+- In Android 1.1, open Runway to see the last successful sync and refresh errors. Data older than 48 hours is flagged.
+- To recover on your phone, tap **Reconnect Fold**, complete Fold's OTP sign-in in your browser, then return to Runway. The app refreshes automatically on return; if sign-in was cancelled, tap **Reconnect Fold** again.
+- Install the new APK over the existing app to get these controls; no Worker deployment is required. Keep the private APK private because it contains your API token.
 - Offline and failed refreshes retain the last successful values.
 
 ## Security and licensing

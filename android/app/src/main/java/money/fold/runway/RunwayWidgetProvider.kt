@@ -61,12 +61,13 @@ class RunwayWidgetProvider : AppWidgetProvider() {
             }
         }
 
-        fun enqueue(context: Context, force: Boolean) {
+        fun enqueue(context: Context, force: Boolean): java.util.UUID {
             val request = OneTimeWorkRequestBuilder<RunwaySyncWorker>()
                 .setInputData(Data.Builder().putBoolean(RunwaySyncWorker.KEY_FORCE, force).build())
                 .setConstraints(networkConstraints())
                 .build()
             WorkManager.getInstance(context).enqueue(request)
+            return request.id
         }
 
         private fun schedule(context: Context) {
